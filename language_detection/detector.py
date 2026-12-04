@@ -157,6 +157,7 @@ def extract_foreign_language_snippets(corpus: str):
 
     print(document_correct, document_incorrect)
 
+    os.makedirs(os.path.join("results", corpus), exist_ok=True)
     with open(os.path.join("results", corpus, "full.csv"), "w") as out_f:
         writer = DictWriter(
             out_f,
