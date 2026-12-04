@@ -49,23 +49,6 @@ def lines_for_tree(node):
                 yield line
 
 
-def fix_classification(language: Language, line: str):
-    for marker in (
-        "hihi",
-        "hoho",
-        "hiho",
-        "hehehe",
-        "ridir",
-        "ridid",
-        "hoiho",
-        "hollodri",
-        "dudeldumdei",
-    ):
-        if marker in line.lower():
-            return Language.GERMAN
-    return language
-
-
 def identify_languages(
     corpus: str, filename: str, default_language: Language
 ) -> None | dict:
@@ -96,10 +79,7 @@ def identify_languages(
             buffer = []
             for line in lines_for_tree(body):
                 confidences = detector.compute_language_confidence_values(line)
-                if (
-                    fix_classification(confidences[0].language, line)
-                    != default_language
-                ):
+                if confidences[0].language != default_language:
                     rows.append(
                         {
                             "language": confidences[0].language,
